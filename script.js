@@ -99,10 +99,87 @@ const projects = [
   'images/diagnostic_lab/Review.png',
   'images/diagnostic_lab/Test.png'
 ],
+screenshotTitles: [
+  'Home Page',
+  'About Page',
+  'Login Page',
+  'Test Booking Page',
+  'Patient Dashboard',
+  'QR Payment Page',
+  'Admin Dashboard',
+  'Admin Appointment List',
+  'Patient History',
+  'Payment Verification',
+  'Technician Management',
+  'Technician Dashboard',
+  'Staff Dashboard',
+  'Review Page',
+  'Diagnostic Tests'
+],
   learn: 'Developed a role-based diagnostic lab management system with patient, admin and technician dashboards.'
 },
-  {t:'Face Recognition-Based Online Attendance System', d:'A system that uses face recognition technology to track student attendance in real-time.', learn:'Implemented face recognition algorithms for accurate attendance tracking.', cat:'Python', tech:['Python','Computer vision','AI'], img:'', code:'https://github.com/your-username/forgotten-object-detection', featured:true},
-  {t:'Student Management System', d:'Add, search and update student records with marks and attendance reports.', cat:'Java', tech:['Java','MySQL'], code:'#', sample:true},
+
+{
+  t: 'Face Recognition-Based Attendance System',
+  d: 'A Python Flask application that uses face recognition to register students and automate attendance tracking.',
+  cat: 'Python',
+  tech: ['Python', 'Flask', 'OpenCV', 'face_recognition', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
+  code: 'https://github.com/Sudhatamatta95/Face-Recognition-Attendance-System',
+  
+  img: 'images/face_attendance/Login.png',
+  images: [
+    'images/face_attendance/Login.png',
+    'images/face_attendance/AdminDashboard.png',
+    'images/face_attendance/TeacherDashboard.png',
+    'images/face_attendance/Students.png',
+    'images/face_attendance/Teachers.png',
+    'images/face_attendance/FaceRegister.png',
+    'images/face_attendance/Attendance.png',
+    'images/face_attendance/Reports.png'
+  ],
+  screenshotTitles: [
+  'Login Page',
+  'Admin Dashboard',
+  'Teacher Dashboard',
+  'Students Management',
+  'Teachers Management',
+  'Face Registration',
+  'Live Attendance',
+  'Attendance Reports'
+],
+  learn: 'Developed a face recognition-based attendance system with separate admin and teacher dashboards, student registration, live attendance tracking and report generation.'
+},
+
+{
+  t: 'Student Management System',
+  d: 'A web-based Student Management System designed to manage student records, attendance, academic information and administrative activities.',
+  cat: 'PHP',
+  tech: ['PHP', 'MySQL', 'Bootstrap 5', 'HTML', 'CSS', 'JavaScript', 'PDO'],
+  code: 'https://github.com/Sudhatamatta95/student-management-system',
+  demo: 'https://students-management-system.great-site.net/',
+  img: 'images/student_management/login.png',
+  images: [
+    'images/student_management/login.png',
+    'images/student_management/AdminDashboard.png',
+    'images/student_management/AdminManageStudent.png',
+    'images/student_management/AdminAttendance.png',
+    'images/student_management/AdminReports.png',
+    'images/student_management/StudentDashboard.png',
+    'images/student_management/StudentAttendance.png',
+    'images/student_management/StudentProfile.png'
+  ],
+  screenshotTitles: [
+    'Login Page',
+    'Admin Dashboard',
+    'Student Management',
+    'Admin Attendance',
+    'Attendance Reports',
+    'Student Dashboard',
+    'Student Attendance',
+    'Student Profile'
+  ],
+  learn: 'Developed a role-based Student Management System with separate admin, teacher and student portals, student record management, attendance tracking, assignment management and academic report generation.'
+},
   {t:'Online Quiz Application', d:'Timed multiple-choice quizzes with automatic scoring and a results page.', cat:'PHP', tech:['PHP','MySQL','HTML','CSS','JavaScript'], code:'#', sample:true},
   {t:'Expense Tracker', d:'Records daily spending by category and shows monthly summaries.', cat:'Python', tech:['Python'], code:'#', sample:true},
   {t:'Responsive Business Website', d:'A mobile-friendly multi-page website for a small business.', cat:'Web', tech:['HTML','CSS','JavaScript','Bootstrap'], code:'#', demo:'#', sample:true}
@@ -158,31 +235,18 @@ function viewGallery(index) {
         }
       </style>
     </head>
-    <body>
-      <h2>${project.t} - Project Screenshots</h2>
-      ${project.images.map((src, i) => `
-  <div class="screenshot">
-    <h3>${[
-      'Home Page',
-      'About Page',
-      'Login Page',
-      'Test Booking Page',
-      'Patient Dashboard',
-      'QR Payment Page',
-      'Admin Dashboard',
-      'Admin Appointment List',
-      'Patient History',
-      'Payment Verification',
-      'Technician Management',
-      'Technician Dashboard',
-      'Staff Dashboard',
-      'Review Page',
-      'Diagnostic Tests'
-    ][i] || 'Project Screenshot'}</h3>
-    <img src="${src}" alt="Project screenshot">
-  </div>
-`).join('')}
-    </body>
+
+<body>
+  <h2>${project.t} - Project Screenshots</h2>
+
+  ${project.images.map((src, i) => `
+    <div class="screenshot">
+      <h3>${project.screenshotTitles?.[i] || 'Project Screenshot'}</h3>
+      <img src="${src}" alt="${project.t} screenshot">
+    </div>
+  `).join('')}
+</body>
+
     </html>
   `);
 
